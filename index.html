@@ -1,269 +1,235 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kurt W. Pasewaldt - Home Lab Guides, Tools and Free Library</title>
-    <meta name="description" content="Plain-language home lab guides, free networking study material, and tools I built for running a home lab.">
-    <style>
-        :root {
-            --text: #1f2933;
-            --muted: #4a5563;
-            --accent: #1d4f91;
-            --accent-dark: #163d70;
-            --bg: #f4f6f8;
-            --card: #ffffff;
-            --line: #d9dee4;
-        }
-        * { box-sizing: border-box; }
-        body {
-            margin: 0;
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Ubuntu, Cantarell, sans-serif;
-            font-size: 1.15rem;
-            line-height: 1.7;
-            color: var(--text);
-            background: var(--bg);
-        }
-        .skip { position: absolute; left: -999px; }
-        .skip:focus { left: 1rem; top: 1rem; background: #fff; padding: .5rem 1rem; z-index: 10; }
-        header.top {
-            background: var(--accent);
-            color: #fff;
-        }
-        .wrap { max-width: 960px; margin: 0 auto; padding: 0 1.25rem; }
-        .top .wrap {
-            display: flex; flex-wrap: wrap; gap: 1rem;
-            justify-content: space-between; align-items: center;
-            padding-top: 1rem; padding-bottom: 1rem;
-        }
-        .top .name { font-size: 1.35rem; font-weight: 700; color: #fff; text-decoration: none; }
-        nav a {
-            color: #fff; text-decoration: none; font-weight: 600;
-            margin-left: 1.25rem; white-space: nowrap;
-        }
-        nav a:first-child { margin-left: 0; }
-        nav a:hover, nav a:focus { text-decoration: underline; }
-        .hero { padding: 3rem 0 2rem; }
-        h1 { font-size: 2.3rem; line-height: 1.25; margin: 0 0 1rem; }
-        h2 {
-            font-size: 1.7rem; margin: 3rem 0 .5rem;
-            padding-bottom: .4rem; border-bottom: 3px solid var(--accent);
-        }
-        h3 { font-size: 1.3rem; margin: 0 0 .4rem; }
-        p { margin: 0 0 1rem; }
-        .lead { font-size: 1.3rem; color: var(--muted); max-width: 46rem; }
-        a { color: var(--accent); }
-        a:hover { color: var(--accent-dark); }
-        a:focus-visible, .btn:focus-visible { outline: 3px solid #f2a900; outline-offset: 2px; }
-        .btn {
-            display: inline-block; padding: .8rem 1.4rem; margin: .3rem .6rem .3rem 0;
-            background: var(--accent); color: #fff; border-radius: 8px;
-            font-weight: 700; text-decoration: none;
-        }
-        .btn:hover { background: var(--accent-dark); color: #fff; }
-        .btn.secondary { background: #fff; color: var(--accent); border: 2px solid var(--accent); }
-        .grid { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); margin-top: 1.25rem; }
-        .card {
-            background: var(--card); border: 1px solid var(--line); border-radius: 10px;
-            padding: 1.4rem;
-        }
-        .card p { color: var(--muted); }
-        .card .go { font-weight: 700; }
-        .feature {
-            background: var(--card); border: 2px solid var(--accent); border-radius: 12px;
-            padding: 1.75rem; margin-top: 1.25rem;
-        }
-        .feature ul { padding-left: 1.3rem; margin: .5rem 0 1.25rem; }
-        .tag {
-            display: inline-block; font-size: .9rem; font-weight: 700; letter-spacing: .03em;
-            text-transform: uppercase; color: var(--accent); margin-bottom: .3rem;
-        }
-        .list { list-style: none; padding: 0; margin: 1rem 0 0; }
-        .list li {
-            background: var(--card); border: 1px solid var(--line); border-radius: 8px;
-            padding: 1rem 1.25rem; margin-bottom: .75rem;
-        }
-        .list a { font-weight: 700; font-size: 1.2rem; }
-        .list span { display: block; color: var(--muted); }
-        .cols { columns: 2 260px; column-gap: 2rem; padding-left: 1.3rem; }
-        .cols li { margin-bottom: .4rem; break-inside: avoid; }
-        .note {
-            background: #fff8e1; border-left: 5px solid #f2a900; border-radius: 6px;
-            padding: 1rem 1.25rem; margin-top: 1rem;
-        }
-        footer {
-            margin-top: 4rem; padding: 2rem 0; background: #1f2933; color: #e4e7eb; font-size: 1rem;
-        }
-        footer a { color: #fff; }
-        @media (max-width: 600px) {
-            body { font-size: 1.1rem; }
-            h1 { font-size: 1.9rem; }
-            nav a { margin-left: 0; margin-right: 1rem; }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kurt W. Pasewaldt - Home Lab Guides, Tools and Free Library</title>
+<meta name="description" content="Plain-language home lab guides, free networking study material, and tools I built for running a home lab.">
+<meta property="og:title" content="Kurt's Home Lab: build a home lab, skip the jargon">
+<meta property="og:description" content="Plain-language home lab guides, free study PDFs and tools, written for anyone who likes to tinker.">
+<meta property="og:image" content="https://pasewaldt.com/assets/dog.jpg">
+<meta property="og:url" content="https://pasewaldt.com/">
+<link rel="icon" href="assets/dog.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&amp;family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+<style>
+html{scroll-behavior:smooth}
+.skip{position:absolute;left:-999px}.skip:focus{left:1rem;top:1rem;background:#fff;color:#1F4E79;padding:.5rem 1rem;z-index:10}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+@media (max-width: 600px){h1{font-size:52px !important}h2{font-size:40px !important}.term{font-size:15px !important;overflow-wrap:anywhere}}
+body{margin:0;background:#FAF8F3}
+a{color:#1F4E79}a:hover{color:#163A5C}
+a:focus-visible{outline:3px solid #B07A1F;outline-offset:3px}
+.lift{transition:transform .2s ease}
+.lift:hover{transform:translateY(-4px)}
+@media (prefers-reduced-motion: reduce){.lift{transition:none}.lift:hover{transform:none}}
+</style>
 </head>
 <body>
-    <a class="skip" href="#main">Skip to main content</a>
+<a class="skip" href="#main">Skip to main content</a>
+<main id="main" style="background: #FAF8F3; color: #1C2A3A; font-family: 'Source Sans 3', system-ui, sans-serif; font-size: 20px; line-height: 1.65; min-height: 100vh">
 
-    <header class="top">
-        <div class="wrap">
-            <a class="name" href="#">Kurt W. Pasewaldt</a>
-            <nav aria-label="Main">
-                <a href="#start">Start here</a>
-                <a href="#tools">Tools</a>
-                <a href="#guides">Guides</a>
-                <a href="#library">Free library</a>
-                <a href="#about">About</a>
-            </nav>
-        </div>
-    </header>
+<header style="border-bottom: 1px solid #E3DDD0">
+<div style="max-width: 1200px; margin: 0 auto; padding: 18px 32px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between">
+<a href="#top" style="display: flex; align-items: center; gap: 12px; color: #1C2A3A; text-decoration: none; font-family: 'Source Serif 4', Georgia, serif; font-weight: 700; font-size: 24px">
+<span style="width: 40px; height: 40px; border-radius: 10px; background: #1F4E79; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 20px">KP</span>
+Kurt's Home Lab</a>
+<nav style="display: flex; flex-wrap: wrap; gap: 8px 28px; align-items: center; font-weight: 600; font-size: 19px">
+<a href="#start" style="color: #1C2A3A; text-decoration: none">Start here</a>
+<a href="#tools" style="color: #1C2A3A; text-decoration: none">Tools</a>
+<a href="#guides" style="color: #1C2A3A; text-decoration: none">Write-ups</a>
+<a href="#library" style="color: #1C2A3A; text-decoration: none">Free library</a>
+<a href="#about" style="color: #1C2A3A; text-decoration: none">About</a>
+<a href="https://github.com/kurtwp" style="padding: 10px 20px; border-radius: 999px; border: 2px solid #1C2A3A; color: #1C2A3A; text-decoration: none; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center">GitHub</a>
+</nav>
+</div>
+</header>
 
-    <main id="main" class="wrap">
-        <section class="hero">
-            <h1>Home lab guides, tools and a free library, in plain language</h1>
-            <p class="lead">I'm Kurt, a network engineer who has spent years in VoIP and data networking. My home lab is where I keep building, breaking and learning. Everything here is free, and you don't need an account to read or download any of it.</p>
-            <a class="btn" href="#start">Start here</a>
-            <a class="btn secondary" href="https://github.com/kurtwp">See all my projects on GitHub</a>
-        </section>
+<section id="top" style="max-width: 1200px; margin: 0 auto; padding: 88px 32px 72px; display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
+<div style="flex: 1 1 520px; min-width: 0">
+<p style="display: inline-flex; align-items: center; gap: 10px; margin: 0 0 28px; padding: 8px 18px; border-radius: 999px; background: #F1ECE2; border: 1px solid #DDD6C8; font-size: 17px; font-weight: 600; color: #3A4654"><span style="width: 10px; height: 10px; border-radius: 50%; background: #1F4E79"></span>New: Home Lab Manager is free to download</p>
+<h1 style="margin: 0 0 24px; font-family: 'Source Serif 4', Georgia, serif; font-weight: 700; font-size: 76px; line-height: 1.02">Build a home lab.<br><span style="color: #1F4E79">Skip the jargon.</span></h1>
+<p style="margin: 0 0 36px; font-size: 24px; color: #4A5563; max-width: 34rem">Plain-language guides, free study PDFs and tools I built in my own lab. Written for anyone who likes to tinker, at any age. No account, no paywall.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 16px">
+<a href="#start" style="padding: 18px 32px; border-radius: 14px; background: #1F4E79; color: #FFFFFF; font-weight: 700; font-size: 21px; text-decoration: none">Start here, it's free</a>
+<a href="#tools" style="padding: 16px 30px; border-radius: 14px; border: 2px solid #8A93A0; color: #1C2A3A; font-weight: 700; font-size: 21px; text-decoration: none">See the tools</a>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px 28px; margin-top: 40px; font-size: 18px; color: #4A5563">
+<span style="display: flex; align-items: center; gap: 8px"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1F4E79" stroke-width="2.5"><path d="M5 12l5 5L20 7"/></svg>Cisco CCNA</span>
+<span style="display: flex; align-items: center; gap: 8px"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1F4E79" stroke-width="2.5"><path d="M5 12l5 5L20 7"/></svg>Juniper JNCIA</span>
+<span style="display: flex; align-items: center; gap: 8px"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1F4E79" stroke-width="2.5"><path d="M5 12l5 5L20 7"/></svg>VoIP and data network engineer</span>
+</div>
+</div>
+<div style="flex: 1 1 440px; min-width: 0; border-radius: 20px; background: #1C2A3A; border: 1px solid #1C2A3A; box-shadow: 0 20px 50px rgba(28,42,58,.18); overflow: hidden">
+<div style="display: flex; gap: 8px; padding: 14px 18px; border-bottom: 1px solid #34465C; align-items: center">
+<span style="width: 13px; height: 13px; border-radius: 50%; background: #8A97A6"></span><span style="width: 13px; height: 13px; border-radius: 50%; background: #8A97A6"></span><span style="width: 13px; height: 13px; border-radius: 50%; background: #8A97A6"></span>
+<span style="margin-left: 12px; font-size: 15px; color: #B8C2CE">kurt@homelab: ~</span>
+</div>
+<div style="padding: 24px 26px; font-family: 'JetBrains Mono', monospace; font-size: 17px; line-height: 1.9; color: #E6EBF0; overflow-x: auto" class="term">
+<div><span style="color: #C9A961">$</span> git clone github.com/kurtwp/HomeLabManager</div>
+<div><span style="color: #C9A961">$</span> python main.py</div>
+<div style="color: #B8C2CE">Scanning 192.168.1.0/24 ...</div>
+<div><span style="color: #9FD1A8">+ found</span> synology-nas</div>
+<div><span style="color: #9FD1A8">+ found</span> k3s-node-01</div>
+<div><span style="color: #9FD1A8">+ found</span> unifi-gateway</div>
+<div><span style="color: #E8C07A">! offline</span> pi-hole, alert sent</div>
+<div><span style="color: #C9A961">$</span> <span style="display: inline-block; width: 11px; height: 20px; background: #E6EBF0; vertical-align: middle"></span></div>
+</div>
+</div>
+</section>
 
-        <section id="start" aria-labelledby="start-h">
-            <h2 id="start-h">New to home labs? Start here</h2>
-            <p>A home lab is simply a few computers or network devices at home that you use to learn, tinker and run useful services for your household. You can start with one old PC or a small mini PC. Pick whichever path suits you.</p>
-            <div class="grid">
-                <div class="card">
-                    <h3>Read my lab write-ups</h3>
-                    <p>Step-by-step notes from things I've set up at home, like backups, a small Kubernetes cluster and my home network.</p>
-                    <a class="go" href="#guides">Go to the guides</a>
-                </div>
-                <div class="card">
-                    <h3>Download free study material</h3>
-                    <p>PDFs and cheat sheets on networking, Linux, security and certifications, sorted by topic.</p>
-                    <a class="go" href="#library">Go to the library</a>
-                </div>
-                <div class="card">
-                    <h3>Try the tools I built</h3>
-                    <p>Free tools for keeping track of your lab and for workshop projects.</p>
-                    <a class="go" href="#tools">Go to the tools</a>
-                </div>
-            </div>
-        </section>
+<div style="border-top: 1px solid #E3DDD0; border-bottom: 1px solid #E3DDD0; background: #F1ECE2">
+<div style="max-width: 1200px; margin: 0 auto; padding: 22px 32px; display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: center; font-family: 'Source Serif 4', Georgia, serif; font-weight: 500; font-size: 21px; color: #4A5563">
+<span>Backups</span><span style="color: #8A93A0">/</span><span>Home networking</span><span style="color: #8A93A0">/</span><span>Kubernetes (k3s)</span><span style="color: #8A93A0">/</span><span>Synology NAS</span><span style="color: #8A93A0">/</span><span>Ubiquiti</span><span style="color: #8A93A0">/</span><span>Wireshark</span><span style="color: #8A93A0">/</span><span>Linux</span>
+</div>
+</div>
 
-        <section id="tools" aria-labelledby="tools-h">
-            <h2 id="tools-h">Tools I built</h2>
+<section id="start" style="max-width: 1200px; margin: 0 auto; padding: 96px 32px 40px">
+<p style="margin: 0 0 8px; font-size: 18px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #8A5A12">New to home labs?</p>
+<h2 style="margin: 0 0 40px; font-family: 'Source Serif 4', Georgia, serif; font-size: 52px; line-height: 1.1">Three easy ways in</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px">
+<a class="lift" href="#guides" style="display: block; padding: 32px; border-radius: 20px; background: #FFFFFF; border: 1px solid #DDD6C8; color: #1C2A3A; text-decoration: none">
+<span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 56px; font-weight: 700; color: #1F4E79; line-height: 1">01</span>
+<h3 style="margin: 16px 0 8px; font-size: 27px">Read my lab write-ups</h3>
+<p style="margin: 0 0 16px; color: #4A5563">Step-by-step guides to backups, my home network and a small Kubernetes cluster.</p>
+<span style="font-weight: 700; color: #1F4E79">Open the guides</span></a>
+<a class="lift" href="https://github.com/kurtwp/homelab/tree/main/docs" style="display: block; padding: 32px; border-radius: 20px; background: #FFFFFF; border: 1px solid #DDD6C8; color: #1C2A3A; text-decoration: none">
+<span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 56px; font-weight: 700; color: #1F4E79; line-height: 1">02</span>
+<h3 style="margin: 16px 0 8px; font-size: 27px">Grab free study PDFs</h3>
+<p style="margin: 0 0 16px; color: #4A5563">About 100 networking, Linux, security and certification PDFs, sorted by topic.</p>
+<span style="font-weight: 700; color: #1F4E79">Browse the library</span></a>
+<a class="lift" href="https://github.com/kurtwp/HomeLabManager" style="display: block; padding: 32px; border-radius: 20px; background: #FFFFFF; border: 1px solid #DDD6C8; color: #1C2A3A; text-decoration: none">
+<span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 56px; font-weight: 700; color: #1F4E79; line-height: 1">03</span>
+<h3 style="margin: 16px 0 8px; font-size: 27px">Try a tool I built</h3>
+<p style="margin: 0 0 16px; color: #4A5563">Free apps for tracking your lab, printing templates and planning wood cuts.</p>
+<span style="font-weight: 700; color: #1F4E79">See the tools</span></a>
+</div>
+</section>
 
-            <div class="feature">
-                <span class="tag">Featured</span>
-                <h3>Home Lab Manager</h3>
-                <p>A free, self-hosted app that keeps track of everything in your home lab in one place, so you're not juggling spreadsheets and sticky notes.</p>
-                <ul>
-                    <li>See which IP addresses are used and which are free, network by network</li>
-                    <li>Keep an inventory of your devices, with notes on each</li>
-                    <li>Scan your network to find new devices automatically</li>
-                    <li>Get an alert by email or chat when a device goes offline</li>
-                    <li>Syncs with UniFi gear, and shares its data with Home Assistant or Grafana</li>
-                </ul>
-                <a class="btn" href="https://github.com/kurtwp/HomeLabManager">View Home Lab Manager</a>
-                <a class="btn secondary" href="https://github.com/kurtwp/HomeLabManager/blob/main/INSTALL.md">How to install it</a>
-            </div>
+<section id="tools" style="max-width: 1200px; margin: 0 auto; padding: 72px 32px 40px">
+<p style="margin: 0 0 8px; font-size: 18px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #8A5A12">Built in my lab</p>
+<h2 style="margin: 0 0 40px; font-family: 'Source Serif 4', Georgia, serif; font-size: 52px; line-height: 1.1">Tools you can use today</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 24px">
+<div style="grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 40px; padding: 40px; border-radius: 24px; background: #1C2A3A; color: #FFFFFF">
+<div style="flex: 1 1 380px; min-width: 0">
+<p style="display: inline-block; margin: 0 0 16px; padding: 6px 14px; border-radius: 999px; background: #C9A961; color: #1C2A3A; font-size: 16px; font-weight: 700">FLAGSHIP PROJECT</p>
+<h3 style="margin: 0 0 12px; font-family: 'Source Serif 4', Georgia, serif; font-size: 44px; line-height: 1.1">Home Lab Manager</h3>
+<p style="margin: 0 0 20px; font-size: 21px; color: #D5DCE4">A free, self-hosted app that keeps track of every device and IP address in your lab, finds new ones, and tells you when something goes offline.</p>
+<ul style="margin: 0 0 28px; padding: 0; list-style: none; display: grid; gap: 10px; font-size: 19px; font-weight: 500">
+<li style="display: flex; gap: 10px"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C9A961" stroke-width="2.5" style="flex: none; margin-top: 3px"><path d="M5 12l5 5L20 7"/></svg>Network scanning and a visual subnet map</li>
+<li style="display: flex; gap: 10px"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C9A961" stroke-width="2.5" style="flex: none; margin-top: 3px"><path d="M5 12l5 5L20 7"/></svg>Uptime alerts by email, Discord, Pushover or Telegram</li>
+<li style="display: flex; gap: 10px"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C9A961" stroke-width="2.5" style="flex: none; margin-top: 3px"><path d="M5 12l5 5L20 7"/></svg>Works with UniFi, Home Assistant and Grafana</li>
+</ul>
+<div style="display: flex; flex-wrap: wrap; gap: 14px">
+<a href="https://github.com/kurtwp/HomeLabManager" style="padding: 16px 28px; border-radius: 14px; background: #FFFFFF; color: #1C2A3A; font-weight: 700; text-decoration: none">Get it on GitHub</a>
+<a href="https://github.com/kurtwp/HomeLabManager/blob/main/INSTALL.md" style="padding: 14px 26px; border-radius: 14px; border: 2px solid #FFFFFF; color: #FFFFFF; font-weight: 700; text-decoration: none">Install guide</a>
+</div>
+</div>
+<div style="flex: 1 1 420px; min-width: 0; border-radius: 16px; background: #2E4057; padding: 28px 30px; box-sizing: border-box; align-self: center">
+<p style="margin: 0 0 14px; font-weight: 700; color: #FFFFFF; font-size: 20px">Quick start</p>
+<pre style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 16px; line-height: 1.9; color: #E6EBF0; white-space: pre-wrap; overflow-wrap: anywhere"><code><span style="color: #C9A961">$</span> git clone https://github.com/kurtwp/HomeLabManager.git
+<span style="color: #C9A961">$</span> cd HomeLabManager
+<span style="color: #C9A961">$</span> python -m venv .venv
+<span style="color: #C9A961">$</span> source .venv/bin/activate
+<span style="color: #C9A961">$</span> pip install -r requirements.txt
+<span style="color: #C9A961">$</span> cp .env.example .env
+<span style="color: #C9A961">$</span> python main.py</code></pre>
+</div>
+</div>
+<a class="lift" href="https://pasewaldt.com/template-generator-2d" style="display: block; padding: 32px; border-radius: 20px; background: #FFFFFF; border: 1px solid #DDD6C8; color: #1C2A3A; text-decoration: none">
+<h3 style="margin: 0 0 8px; font-size: 27px">1:1 Scale Print Designer</h3>
+<p style="margin: 0 0 16px; color: #4A5563">Design templates in your browser and print them at true size.</p>
+<span style="font-weight: 700; color: #1F4E79">Try it in your browser</span></a>
+<a class="lift" href="https://github.com/kurtwp/CutList-Web" style="display: block; padding: 32px; border-radius: 20px; background: #FFFFFF; border: 1px solid #DDD6C8; color: #1C2A3A; text-decoration: none">
+<h3 style="margin: 0 0 8px; font-size: 27px">Wood Cutting Optimizer</h3>
+<p style="margin: 0 0 16px; color: #4A5563">Plans your cuts so you waste as little wood as possible.</p>
+<span style="font-weight: 700; color: #1F4E79">See the project</span></a>
+<a class="lift" href="https://github.com/kurtwp/markdown" style="display: block; padding: 32px; border-radius: 20px; background: #FFFFFF; border: 1px solid #DDD6C8; color: #1C2A3A; text-decoration: none">
+<h3 style="margin: 0 0 8px; font-size: 27px">Markdown Editor</h3>
+<p style="margin: 0 0 16px; color: #4A5563">A simple writing app with live preview, good for lab notes.</p>
+<span style="font-weight: 700; color: #1F4E79">See the project</span></a>
+</div>
+<p style="margin: 24px 0 0; font-size: 20px; color: #4A5563">Plus everyday network helper scripts in <a href="https://github.com/kurtwp/Python">Python</a>, <a href="https://github.com/kurtwp/Bash">Bash</a> and <a href="https://github.com/kurtwp/Perl">Perl</a>.</p>
+</section>
 
-            <div class="grid">
-                <div class="card">
-                    <h3>1:1 Scale Print Designer</h3>
-                    <p>Design templates in your browser and print them at true size, so one inch on screen is one inch on paper. Handy for woodworking and crafts.</p>
-                    <a class="go" href="https://pasewaldt.com/template-generator-2d">Open the designer</a>
-                </div>
-                <div class="card">
-                    <h3>Wood Cutting Optimizer</h3>
-                    <p>Tell it your board size and the pieces you need, and it draws a cutting plan that wastes as little wood as possible.</p>
-                    <a class="go" href="https://github.com/kurtwp/CutList-Web">Get the cut list tool</a>
-                </div>
-                <div class="card">
-                    <h3>Markdown Editor</h3>
-                    <p>A simple writing app with a live preview, good for keeping your own lab notes.</p>
-                    <a class="go" href="https://github.com/kurtwp/markdown">See the editor</a>
-                </div>
-                <div class="card">
-                    <h3>Scripts</h3>
-                    <p>Small, commented scripts for everyday network jobs, like searching packet captures.</p>
-                    <a class="go" href="https://github.com/kurtwp/Python">Python</a> &middot;
-                    <a class="go" href="https://github.com/kurtwp/Bash">Bash</a> &middot;
-                    <a class="go" href="https://github.com/kurtwp/Perl">Perl</a>
-                </div>
-            </div>
-        </section>
+<section id="guides" style="max-width: 1200px; margin: 0 auto; padding: 72px 32px 40px">
+<p style="margin: 0 0 8px; font-size: 18px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #8A5A12">Step by step</p>
+<h2 style="margin: 0 0 12px; font-family: 'Source Serif 4', Georgia, serif; font-size: 52px; line-height: 1.1">My lab write-ups</h2>
+<p style="margin: 0 0 32px; font-size: 22px; color: #4A5563; max-width: 46rem">Each one walks through what I did and why, with the commands and settings I used.</p>
+<ul style="margin: 0; padding: 0; list-style: none; display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(440px, 1fr))">
+<li><a class="lift" href="https://github.com/kurtwp/homelab/tree/main/projects/homeNetwork" style="display: block; height: 100%; box-sizing: border-box; padding: 24px 28px; border-radius: 16px; background: #FFFFFF; border: 1px solid #DDD6C8; color: #1C2A3A; text-decoration: none"><strong style="display: block; font-size: 22px; color: #1F4E79; margin-bottom: 4px">The evolution of my home network</strong><span style="color: #4A5563">How my network grew over time, with diagrams. A good first read.</span></a></li>
+<li><a class="lift" href="https://github.com/kurtwp/homelab/tree/main/projects/ubuntu_synology_rsync" style="display: block; height: 100%; box-sizing: border-box; padding: 24px 28px; border-radius: 16px; background: #FFFFFF; border: 1px solid #DDD6C8; color: #1C2A3A; text-decoration: none"><strong style="display: block; font-size: 22px; color: #1F4E79; margin-bottom: 4px">Back up an Ubuntu computer to a Synology NAS</strong><span style="color: #4A5563">Set up automatic backups with rsync, step by step.</span></a></li>
+<li><a class="lift" href="https://github.com/kurtwp/homelab/tree/main/projects/kubernetes" style="display: block; height: 100%; box-sizing: border-box; padding: 24px 28px; border-radius: 16px; background: #FFFFFF; border: 1px solid #DDD6C8; color: #1C2A3A; text-decoration: none"><strong style="display: block; font-size: 22px; color: #1F4E79; margin-bottom: 4px">Kubernetes on mini PCs</strong><span style="color: #4A5563">Build a small k3s cluster on inexpensive mini PCs, one step at a time.</span></a></li>
+<li><a class="lift" href="https://github.com/kurtwp/homelab/tree/main/projects/nas" style="display: block; height: 100%; box-sizing: border-box; padding: 24px 28px; border-radius: 16px; background: #FFFFFF; border: 1px solid #DDD6C8; color: #1C2A3A; text-decoration: none"><strong style="display: block; font-size: 22px; color: #1F4E79; margin-bottom: 4px">Move NAS data safely while you rebuild</strong><span style="color: #4A5563">Park your files on an Ubuntu server, rebuild the NAS, then move them back.</span></a></li>
+<li><a class="lift" href="https://github.com/kurtwp/homelab/tree/main/projects/wmicError" style="display: block; height: 100%; box-sizing: border-box; padding: 24px 28px; border-radius: 16px; background: #FFFFFF; border: 1px solid #DDD6C8; color: #1C2A3A; text-decoration: none"><strong style="display: block; font-size: 22px; color: #1F4E79; margin-bottom: 4px">Fix the missing WMIC tool on Windows 11</strong><span style="color: #4A5563">Put WMIC back when a newer Windows 11 build has removed it.</span></a></li>
+<li><a class="lift" href="https://github.com/kurtwp/homelab/tree/main/projects/Wireshark/pcapSearch" style="display: block; height: 100%; box-sizing: border-box; padding: 24px 28px; border-radius: 16px; background: #FFFFFF; border: 1px solid #DDD6C8; color: #1C2A3A; text-decoration: none"><strong style="display: block; font-size: 22px; color: #1F4E79; margin-bottom: 4px">Search many packet captures at once</strong><span style="color: #4A5563">Find a phone number or device across a pile of Wireshark files.</span></a></li>
+<li><a class="lift" href="https://github.com/kurtwp/homelab/tree/main/projects/Ollama" style="display: block; height: 100%; box-sizing: border-box; padding: 24px 28px; border-radius: 16px; background: #FFFFFF; border: 1px solid #DDD6C8; color: #1C2A3A; text-decoration: none"><strong style="display: block; font-size: 22px; color: #1F4E79; margin-bottom: 4px">Run AI models at home with Ollama</strong><span style="color: #4A5563">Handy commands for running AI models on your own computer.</span></a></li>
+<li><a class="lift" href="https://github.com/kurtwp/homelab/tree/main/projects/googleGS" style="display: block; height: 100%; box-sizing: border-box; padding: 24px 28px; border-radius: 16px; background: #FFFFFF; border: 1px solid #DDD6C8; color: #1C2A3A; text-decoration: none"><strong style="display: block; font-size: 22px; color: #1F4E79; margin-bottom: 4px">Use a Google Sheet as a simple database</strong><span style="color: #4A5563">A small Google Apps Script project.</span></a></li>
+</ul>
+<h3 style="margin: 40px 0 16px; font-family: 'Source Serif 4', Georgia, serif; font-size: 30px">My cheat sheets</h3>
+<ul style="margin: 0; padding: 0; list-style: none; display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr))">
+<li><a href="https://github.com/kurtwp/homelab/tree/main/docs/linuxCommands" style="display: flex; align-items: center; min-height: 56px; box-sizing: border-box; padding: 12px 20px; border-radius: 12px; background: #FFFFFF; border: 1px solid #DDD6C8; color: #1F4E79; font-weight: 600; text-decoration: none">Linux commands</a></li>
+<li><a href="https://github.com/kurtwp/homelab/tree/main/docs/cmdCommands" style="display: flex; align-items: center; min-height: 56px; box-sizing: border-box; padding: 12px 20px; border-radius: 12px; background: #FFFFFF; border: 1px solid #DDD6C8; color: #1F4E79; font-weight: 600; text-decoration: none">Windows commands</a></li>
+<li><a href="https://github.com/kurtwp/homelab/tree/main/docs/k3s" style="display: flex; align-items: center; min-height: 56px; box-sizing: border-box; padding: 12px 20px; border-radius: 12px; background: #FFFFFF; border: 1px solid #DDD6C8; color: #1F4E79; font-weight: 600; text-decoration: none">k3s commands</a></li>
+<li><a href="https://github.com/kurtwp/homelab/tree/main/docs/ubuntuServerSpecs" style="display: flex; align-items: center; min-height: 56px; box-sizing: border-box; padding: 12px 20px; border-radius: 12px; background: #FFFFFF; border: 1px solid #DDD6C8; color: #1F4E79; font-weight: 600; text-decoration: none">Check a PC's hardware on Ubuntu</a></li>
+<li><a href="https://github.com/kurtwp/homelab/blob/main/docs/ubiquiti/communityResources.md" style="display: flex; align-items: center; min-height: 56px; box-sizing: border-box; padding: 12px 20px; border-radius: 12px; background: #FFFFFF; border: 1px solid #DDD6C8; color: #1F4E79; font-weight: 600; text-decoration: none">Where to get help with Ubiquiti gear</a></li>
+</ul>
+</section>
 
-        <section id="guides" aria-labelledby="guides-h">
-            <h2 id="guides-h">My lab write-ups</h2>
-            <p>Each one walks through what I did and why, with the commands and settings I used.</p>
-            <ul class="list">
-                <li><a href="https://github.com/kurtwp/homelab/tree/main/projects/homeNetwork">The evolution of my home network</a>
-                    <span>How my network grew over time, with diagrams. A good first read.</span></li>
-                <li><a href="https://github.com/kurtwp/homelab/tree/main/projects/ubuntu_synology_rsync">Back up an Ubuntu computer to a Synology NAS</a>
-                    <span>Set up automatic backups with rsync, step by step.</span></li>
-                <li><a href="https://github.com/kurtwp/homelab/tree/main/projects/kubernetes">Kubernetes on mini PCs</a>
-                    <span>Build a small k3s cluster on inexpensive mini PCs, one step at a time.</span></li>
-                <li><a href="https://github.com/kurtwp/homelab/tree/main/projects/nas">Move NAS data safely while you rebuild</a>
-                    <span>Park your files on an Ubuntu server, rebuild the NAS, then move them back.</span></li>
-                <li><a href="https://github.com/kurtwp/homelab/tree/main/projects/wmicError">Fix the missing WMIC tool on Windows 11</a>
-                    <span>Put WMIC back when a newer Windows 11 build has removed it.</span></li>
-                <li><a href="https://github.com/kurtwp/homelab/tree/main/projects/Wireshark/pcapSearch">Search many packet captures at once</a>
-                    <span>Find a phone number or device across a pile of Wireshark files.</span></li>
-                <li><a href="https://github.com/kurtwp/homelab/tree/main/projects/Ollama">Run AI models at home with Ollama</a>
-                    <span>Handy commands for running AI models on your own computer.</span></li>
-                <li><a href="https://github.com/kurtwp/homelab/tree/main/projects/googleGS">Use a Google Sheet as a simple database</a>
-                    <span>A small Google Apps Script project.</span></li>
-            </ul>
+<section id="library" style="max-width: 1200px; margin: 0 auto; padding: 72px 32px 40px">
+<div style="display: flex; flex-wrap: wrap; gap: 40px; align-items: center; padding: 56px; border-radius: 28px; background: #1F4E79; color: #FFFFFF">
+<div style="flex: 1 1 460px; min-width: 0">
+<h2 style="margin: 0 0 16px; font-family: 'Source Serif 4', Georgia, serif; font-size: 52px; line-height: 1.05">A free library for curious minds</h2>
+<p style="margin: 0; font-size: 22px; color: #E3EAF2">Networking, Linux, security and certification study material, sorted by topic. Download what you need, no sign-up.</p>
+</div>
+<div style="flex: 0 1 auto; display: flex; flex-wrap: wrap; gap: 14px">
+<a href="https://github.com/kurtwp/homelab/tree/main/docs" style="padding: 18px 32px; border-radius: 14px; background: #FFFFFF; color: #1C2A3A; font-weight: 700; font-size: 21px; text-decoration: none">Open the library</a>
+<a href="https://github.com/kurtwp/homelab/blob/main/certs/CCNA.md" style="padding: 16px 30px; border-radius: 14px; border: 2px solid #FFFFFF; color: #FFFFFF; font-weight: 700; font-size: 21px; text-decoration: none">How I passed the CCNA</a>
+</div>
+</div>
+<div style="margin-top: 40px">
+<p style="margin: 0 0 24px; padding: 20px 24px; border-radius: 14px; background: #F1ECE2; border: 1px solid #DDD6C8; font-size: 20px"><strong>How to download:</strong> open a topic, click the file you want, then click the download button (an arrow pointing down) at the top right of the page. Most files were written by other people, and credit belongs to their authors.</p>
+<ul style="margin: 0; padding: 0; list-style: none; display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr))">
+<li><a href="https://github.com/kurtwp/homelab/tree/main/docs/basicNetworking" style="display: flex; align-items: center; min-height: 56px; box-sizing: border-box; padding: 12px 20px; border-radius: 12px; background: #FFFFFF; border: 1px solid #DDD6C8; color: #1F4E79; font-weight: 600; text-decoration: none">Basic networking</a></li>
+<li><a href="https://github.com/kurtwp/homelab/tree/main/docs/switchVLANs" style="display: flex; align-items: center; min-height: 56px; box-sizing: border-box; padding: 12px 20px; border-radius: 12px; background: #FFFFFF; border: 1px solid #DDD6C8; color: #1F4E79; font-weight: 600; text-decoration: none">Switching and VLANs</a></li>
+<li><a href="https://github.com/kurtwp/homelab/tree/main/docs/routingProtocols" style="display: flex; align-items: center; min-height: 56px; box-sizing: border-box; padding: 12px 20px; border-radius: 12px; background: #FFFFFF; border: 1px solid #DDD6C8; color: #1F4E79; font-weight: 600; text-decoration: none">Routing protocols</a></li>
+<li><a href="https://github.com/kurtwp/homelab/tree/main/docs/serviceProtocols" style="display: flex; align-items: center; min-height: 56px; box-sizing: border-box; padding: 12px 20px; border-radius: 12px; background: #FFFFFF; border: 1px solid #DDD6C8; color: #1F4E79; font-weight: 600; text-decoration: none">DNS, DHCP and Active Directory</a></li>
+<li><a href="https://github.com/kurtwp/homelab/tree/main/docs/securityFirewall" style="display: flex; align-items: center; min-height: 56px; box-sizing: border-box; padding: 12px 20px; border-radius: 12px; background: #FFFFFF; border: 1px solid #DDD6C8; color: #1F4E79; font-weight: 600; text-decoration: none">Security and firewalls</a></li>
+<li><a href="https://github.com/kurtwp/homelab/tree/main/docs/troubleshooting" style="display: flex; align-items: center; min-height: 56px; box-sizing: border-box; padding: 12px 20px; border-radius: 12px; background: #FFFFFF; border: 1px solid #DDD6C8; color: #1F4E79; font-weight: 600; text-decoration: none">Troubleshooting</a></li>
+<li><a href="https://github.com/kurtwp/homelab/tree/main/docs/wireshark" style="display: flex; align-items: center; min-height: 56px; box-sizing: border-box; padding: 12px 20px; border-radius: 12px; background: #FFFFFF; border: 1px solid #DDD6C8; color: #1F4E79; font-weight: 600; text-decoration: none">Wireshark</a></li>
+<li><a href="https://github.com/kurtwp/homelab/tree/main/docs/commandLine" style="display: flex; align-items: center; min-height: 56px; box-sizing: border-box; padding: 12px 20px; border-radius: 12px; background: #FFFFFF; border: 1px solid #DDD6C8; color: #1F4E79; font-weight: 600; text-decoration: none">Vendor command-line references</a></li>
+<li><a href="https://github.com/kurtwp/homelab/tree/main/docs/cheatSheets" style="display: flex; align-items: center; min-height: 56px; box-sizing: border-box; padding: 12px 20px; border-radius: 12px; background: #FFFFFF; border: 1px solid #DDD6C8; color: #1F4E79; font-weight: 600; text-decoration: none">Cheat sheets</a></li>
+<li><a href="https://github.com/kurtwp/homelab/tree/main/docs/sdWAN" style="display: flex; align-items: center; min-height: 56px; box-sizing: border-box; padding: 12px 20px; border-radius: 12px; background: #FFFFFF; border: 1px solid #DDD6C8; color: #1F4E79; font-weight: 600; text-decoration: none">SD-WAN</a></li>
+<li><a href="https://github.com/kurtwp/homelab/tree/main/docs/ccnaStudy" style="display: flex; align-items: center; min-height: 56px; box-sizing: border-box; padding: 12px 20px; border-radius: 12px; background: #FFFFFF; border: 1px solid #DDD6C8; color: #1F4E79; font-weight: 600; text-decoration: none">CCNA study material</a></li>
+<li><a href="https://github.com/kurtwp/homelab/tree/main/docs/Career" style="display: flex; align-items: center; min-height: 56px; box-sizing: border-box; padding: 12px 20px; border-radius: 12px; background: #FFFFFF; border: 1px solid #DDD6C8; color: #1F4E79; font-weight: 600; text-decoration: none">Interview questions and career prep</a></li>
+</ul>
+<h3 style="margin: 40px 0 16px; font-family: 'Source Serif 4', Georgia, serif; font-size: 30px">How I studied for my certifications</h3>
+<ul style="margin: 0; padding: 0; list-style: none; display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr))">
+<li><a href="https://github.com/kurtwp/homelab/blob/main/certs/CCNA.md" style="display: flex; align-items: center; min-height: 56px; box-sizing: border-box; padding: 12px 20px; border-radius: 12px; background: #FFFFFF; border: 1px solid #DDD6C8; color: #1F4E79; font-weight: 600; text-decoration: none">Cisco CCNA</a></li>
+<li><a href="https://github.com/kurtwp/homelab/blob/main/certs/JNCIA.md" style="display: flex; align-items: center; min-height: 56px; box-sizing: border-box; padding: 12px 20px; border-radius: 12px; background: #FFFFFF; border: 1px solid #DDD6C8; color: #1F4E79; font-weight: 600; text-decoration: none">Juniper JNCIA</a></li>
+</ul>
+</div>
+</section>
 
-            <h3 style="margin-top:2rem">My cheat sheets</h3>
-            <ul class="cols">
-                <li><a href="https://github.com/kurtwp/homelab/tree/main/docs/linuxCommands">Linux commands</a></li>
-                <li><a href="https://github.com/kurtwp/homelab/tree/main/docs/cmdCommands">Windows commands</a></li>
-                <li><a href="https://github.com/kurtwp/homelab/tree/main/docs/k3s">k3s commands</a></li>
-                <li><a href="https://github.com/kurtwp/homelab/tree/main/docs/ubuntuServerSpecs">Check a PC's hardware on Ubuntu</a></li>
-                <li><a href="https://github.com/kurtwp/homelab/blob/main/docs/ubiquiti/communityResources.md">Where to get help with Ubiquiti gear</a></li>
-            </ul>
-        </section>
+<section id="about" style="max-width: 1200px; margin: 0 auto; padding: 72px 32px 96px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
+<img src="assets/dog.jpg" alt="Kurt's dog, a black curly-haired pup, looking into the camera" style="flex: 0 0 240px; width: 240px; height: 240px; border-radius: 50%; border: 4px solid #C9A961; object-fit: cover; display: block">
+<div style="flex: 1 1 480px; min-width: 0">
+<h2 style="margin: 0 0 16px; font-family: 'Source Serif 4', Georgia, serif; font-size: 46px; line-height: 1.1">Hi, I'm Kurt.</h2>
+<p style="margin: 0 0 16px; font-size: 22px; color: #4A5563">I'm a network engineer (VoIP and data) who loves home labs. I build, break and learn at home, then write it up in plain language so you can follow along. My lab runs on mini PCs, a Synology NAS, Ubiquiti gear and a small k3s cluster.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 14px">
+<a href="https://github.com/kurtwp" style="padding: 14px 26px; border-radius: 14px; border: 2px solid #1C2A3A; color: #1C2A3A; font-weight: 700; text-decoration: none">Follow on GitHub</a>
+<a href="https://github.com/kurtwp/homelab/blob/main/resume/KurtPasewaldtResume.pdf" style="padding: 14px 26px; border-radius: 14px; border: 2px solid #8A93A0; color: #1C2A3A; font-weight: 700; text-decoration: none">My resume</a>
+</div>
+</div>
+</section>
 
-        <section id="library" aria-labelledby="library-h">
-            <h2 id="library-h">Free library</h2>
-            <p>Guides, slide decks and study notes I've collected over the years, sorted by topic. Most were written by other people, and credit belongs to their authors.</p>
-            <div class="note">
-                <strong>How to download:</strong> open a topic, click the file you want, then click the download button (an arrow pointing down) at the top right of the page.
-            </div>
-            <ul class="cols" style="margin-top:1.25rem">
-                <li><a href="https://github.com/kurtwp/homelab/tree/main/docs/basicNetworking">Basic networking</a></li>
-                <li><a href="https://github.com/kurtwp/homelab/tree/main/docs/switchVLANs">Switching and VLANs</a></li>
-                <li><a href="https://github.com/kurtwp/homelab/tree/main/docs/routingProtocols">Routing protocols</a></li>
-                <li><a href="https://github.com/kurtwp/homelab/tree/main/docs/serviceProtocols">DNS, DHCP and Active Directory</a></li>
-                <li><a href="https://github.com/kurtwp/homelab/tree/main/docs/securityFirewall">Security and firewalls</a></li>
-                <li><a href="https://github.com/kurtwp/homelab/tree/main/docs/troubleshooting">Troubleshooting</a></li>
-                <li><a href="https://github.com/kurtwp/homelab/tree/main/docs/wireshark">Wireshark</a></li>
-                <li><a href="https://github.com/kurtwp/homelab/tree/main/docs/commandLine">Vendor command-line references</a></li>
-                <li><a href="https://github.com/kurtwp/homelab/tree/main/docs/cheatSheets">Cheat sheets</a></li>
-                <li><a href="https://github.com/kurtwp/homelab/tree/main/docs/sdWAN">SD-WAN</a></li>
-                <li><a href="https://github.com/kurtwp/homelab/tree/main/docs/ccnaStudy">CCNA study material</a></li>
-                <li><a href="https://github.com/kurtwp/homelab/tree/main/docs/Career">Interview questions and career prep</a></li>
-            </ul>
-
-            <h3 style="margin-top:2rem">How I studied for my certifications</h3>
-            <ul class="cols">
-                <li><a href="https://github.com/kurtwp/homelab/blob/main/certs/CCNA.md">Cisco CCNA</a></li>
-                <li><a href="https://github.com/kurtwp/homelab/blob/main/certs/JNCIA.md">Juniper JNCIA</a></li>
-            </ul>
-        </section>
-
-        <section id="about" aria-labelledby="about-h">
-            <h2 id="about-h">About me</h2>
-            <p>I work in networking, with a focus on VoIP and data networks, troubleshooting and documentation. I hold the Cisco CCNA and Juniper JNCIA certifications. At home I run a lab of mini PCs, a NAS, Ubiquiti network gear and a small Kubernetes cluster, and I write up what I learn so others can follow along.</p>
-            <a class="btn" href="https://github.com/kurtwp/homelab/blob/main/resume/KurtPasewaldtResume.pdf">My resume</a>
-            <a class="btn secondary" href="https://github.com/kurtwp">My GitHub</a>
-        </section>
-    </main>
-
-    <footer>
-        <div class="wrap">
-            <p>&copy; 2026 Kurt W. Pasewaldt. Guides and tools are free to use. Library documents belong to their original authors.</p>
-        </div>
-    </footer>
+<footer style="border-top: 1px solid #E3DDD0">
+<div style="max-width: 1200px; margin: 0 auto; padding: 32px; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; font-size: 18px; color: #5B6573">
+<span>Kurt W. Pasewaldt, pasewaldt.com</span>
+<span>Free to read and share. Built on GitHub Pages.</span>
+</div>
+</footer>
+</main>
 </body>
 </html>
